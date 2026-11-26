@@ -1,0 +1,444 @@
+@prefix  owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <https://example.org/grocery/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Product a owl:Class .
+
+ex:Category a owl:Class .
+ex:category a owl:ObjectProperty ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Category .
+
+ex:Brand a owl:Class .
+ex:hasBrand a owl:ObjectProperty ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Brand .
+ex:price a owl:DatatypeProperty ;
+    rdfs:domain ex:Product .
+ex:product_type a owl:DatatypeProperty ;
+    rdfs:domain ex:Product .
+ex:substituteFor a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain ex:Product ;
+    rdfs:range ex:Product .
+
+# Categories
+ex:DairyProduct a ex:Category ;
+    rdfs:label "Dairy product" .
+ex:BakedGood a ex:Category ;
+    rdfs:label "Baked good" .
+ex:Fruit a ex:Category ;
+    rdfs:label "Fruit" .
+ex:Vegetable a ex:Category ;
+    rdfs:label "Vegetable" .
+ex:Meat a ex:Category ;
+    rdfs:label "Meat" .
+ex:Seafood a ex:Category ;
+    rdfs:label "Seafood" .
+ex:PantryStaple a ex:Category ;
+    rdfs:label "Pantry staple" .
+ex:BreakfastFood a ex:Category ;
+    rdfs:label "Breakfast food" .
+ex:Beverage a ex:Category ;
+    rdfs:label "Beverage" .
+
+# Products
+ex:Milk a ex:Product ;
+    rdfs:label "Milk" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Milk" .
+ex:WholeWheatBread a ex:Product ;
+    rdfs:label "Whole Wheat Bread" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Whole Wheat Bread" .
+ex:Bananas a ex:Product ;
+    rdfs:label "Bananas" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Bananas" .
+ex:CheddarCheese a ex:Product ;
+    rdfs:label "Cheddar Cheese" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Cheddar Cheese" .
+ex:FreeRangeEggs a ex:Product ;
+    rdfs:label "Free Range Eggs" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Free Range Eggs" .
+ex:GreekYogurt a ex:Product ;
+    rdfs:label "Greek Yogurt" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Greek Yogurt" .
+ex:WhiteBaguette a ex:Product ;
+    rdfs:label "White Baguette" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "White Baguette" .
+ex:Croissants a ex:Product ;
+    rdfs:label "Croissants" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Croissants" .
+ex:Apples a ex:Product ;
+    rdfs:label "Apples" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Apples" .
+ex:Oranges a ex:Product ;
+    rdfs:label "Oranges" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Oranges" .
+ex:Strawberries a ex:Product ;
+    rdfs:label "Strawberries" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Strawberries" .
+ex:Broccoli a ex:Product ;
+    rdfs:label "Broccoli" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Broccoli" .
+ex:Carrots a ex:Product ;
+    rdfs:label "Carrots" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Carrots" .
+ex:Potatoes a ex:Product ;
+    rdfs:label "Potatoes" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Potatoes" .
+ex:ChickenBreast a ex:Product ;
+    rdfs:label "Chicken Breast" ;
+    ex:category ex:Meat ;
+    ex:product_type "Chicken Breast" .
+ex:BeefMince a ex:Product ;
+    rdfs:label "Beef Mince" ;
+    ex:category ex:Meat ;
+    ex:product_type "Beef Mince" .
+ex:SalmonFillets a ex:Product ;
+    rdfs:label "Salmon Fillets" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Salmon Fillets" .
+ex:TinnedTuna a ex:Product ;
+    rdfs:label "Tinned Tuna" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Tinned Tuna" .
+ex:Pasta a ex:Product ;
+    rdfs:label "Pasta" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Pasta" .
+ex:LongGrainRice a ex:Product ;
+    rdfs:label "Long Grain Rice" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Long Grain Rice" .
+ex:TomatoSauce a ex:Product ;
+    rdfs:label "Tomato Sauce" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Tomato Sauce" .
+ex:BreakfastCereal a ex:Product ;
+    rdfs:label "Breakfast Cereal" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Breakfast Cereal" .
+ex:OrangeJuice a ex:Product ;
+    rdfs:label "Orange Juice" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Orange Juice" .
+ex:SparklingWater a ex:Product ;
+    rdfs:label "Sparkling Water" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Sparkling Water" .
+ex:Butter a ex:Product ;
+    rdfs:label "Butter" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Butter" .
+ex:DoubleCream a ex:Product ;
+    rdfs:label "Double Cream" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Double Cream" .
+ex:MatureCheddar a ex:Product ;
+    rdfs:label "Mature Cheddar" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Mature Cheddar" .
+ex:SemiSkimmedMilk a ex:Product ;
+    rdfs:label "Semi-Skimmed Milk" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Semi-Skimmed Milk" .
+ex:Bagels a ex:Product ;
+    rdfs:label "Bagels" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Bagels" .
+ex:WholemealBread a ex:Product ;
+    rdfs:label "Wholemeal Bread" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Wholemeal Bread" .
+ex:BrownRolls a ex:Product ;
+    rdfs:label "Brown Rolls" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Brown Rolls" .
+ex:PainAuChocolat a ex:Product ;
+    rdfs:label "Pain au Chocolat" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Pain au Chocolat" .
+ex:Pears a ex:Product ;
+    rdfs:label "Pears" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Pears" .
+ex:Grapes a ex:Product ;
+    rdfs:label "Grapes" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Grapes" .
+ex:Lemons a ex:Product ;
+    rdfs:label "Lemons" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Lemons" .
+ex:Blueberries a ex:Product ;
+    rdfs:label "Blueberries" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Blueberries" .
+ex:Cucumber a ex:Product ;
+    rdfs:label "Cucumber" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Cucumber" .
+ex:Peppers a ex:Product ;
+    rdfs:label "Peppers" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Peppers" .
+ex:Onions a ex:Product ;
+    rdfs:label "Onions" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Onions" .
+ex:Spinach a ex:Product ;
+    rdfs:label "Spinach" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Spinach" .
+ex:TurkeyBreast a ex:Product ;
+    rdfs:label "Turkey Breast" ;
+    ex:category ex:Meat ;
+    ex:product_type "Turkey Breast" .
+ex:PorkChops a ex:Product ;
+    rdfs:label "Pork Chops" ;
+    ex:category ex:Meat ;
+    ex:product_type "Pork Chops" .
+ex:Sausages a ex:Product ;
+    rdfs:label "Sausages" ;
+    ex:category ex:Meat ;
+    ex:product_type "Sausages" .
+ex:Bacon a ex:Product ;
+    rdfs:label "Bacon" ;
+    ex:category ex:Meat ;
+    ex:product_type "Bacon" .
+ex:CodFillets a ex:Product ;
+    rdfs:label "Cod Fillets" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Cod Fillets" .
+ex:Prawns a ex:Product ;
+    rdfs:label "Prawns" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Prawns" .
+ex:SmokedSalmon a ex:Product ;
+    rdfs:label "Smoked Salmon" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Smoked Salmon" .
+ex:FishFingers a ex:Product ;
+    rdfs:label "Fish Fingers" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Fish Fingers" .
+ex:Spaghetti a ex:Product ;
+    rdfs:label "Spaghetti" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Spaghetti" .
+ex:TinnedTomatoes a ex:Product ;
+    rdfs:label "Tinned Tomatoes" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Tinned Tomatoes" .
+ex:RedLentils a ex:Product ;
+    rdfs:label "Red Lentils" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Red Lentils" .
+ex:KidneyBeans a ex:Product ;
+    rdfs:label "Kidney Beans" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Kidney Beans" .
+ex:Cornflakes a ex:Product ;
+    rdfs:label "Cornflakes" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Cornflakes" .
+ex:Oatmeal a ex:Product ;
+    rdfs:label "Oatmeal" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Oatmeal" .
+ex:PorridgeOats a ex:Product ;
+    rdfs:label "Porridge Oats" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Porridge Oats" .
+ex:Granola a ex:Product ;
+    rdfs:label "Granola" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Granola" .
+ex:AppleJuice a ex:Product ;
+    rdfs:label "Apple Juice" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Apple Juice" .
+ex:Cola a ex:Product ;
+    rdfs:label "Cola" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Cola" .
+ex:TeaBags a ex:Product ;
+    rdfs:label "Tea Bags" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Tea Bags" .
+ex:GroundCoffee a ex:Product ;
+    rdfs:label "Ground Coffee" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Ground Coffee" .
+ex:Mozzarella a ex:Product ;
+    rdfs:label "Mozzarella" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Mozzarella" .
+ex:CreamCheese a ex:Product ;
+    rdfs:label "Cream Cheese" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Cream Cheese" .
+ex:GreekYogurtLarge a ex:Product ;
+    rdfs:label "Greek Yogurt Large" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Greek Yogurt Large" .
+ex:SkimmedMilk a ex:Product ;
+    rdfs:label "Skimmed Milk" ;
+    ex:category ex:DairyProduct ;
+    ex:product_type "Skimmed Milk" .
+ex:SourdoughBread a ex:Product ;
+    rdfs:label "Sourdough Bread" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Sourdough Bread" .
+ex:Ciabatta a ex:Product ;
+    rdfs:label "Ciabatta" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Ciabatta" .
+ex:HotCrossBuns a ex:Product ;
+    rdfs:label "Hot Cross Buns" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Hot Cross Buns" .
+ex:Muffins a ex:Product ;
+    rdfs:label "Muffins" ;
+    ex:category ex:BakedGood ;
+    ex:product_type "Muffins" .
+ex:Mango a ex:Product ;
+    rdfs:label "Mango" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Mango" .
+ex:Pineapple a ex:Product ;
+    rdfs:label "Pineapple" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Pineapple" .
+ex:Kiwi a ex:Product ;
+    rdfs:label "Kiwi" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Kiwi" .
+ex:Peaches a ex:Product ;
+    rdfs:label "Peaches" ;
+    ex:category ex:Fruit ;
+    ex:product_type "Peaches" .
+ex:Lettuce a ex:Product ;
+    rdfs:label "Lettuce" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Lettuce" .
+ex:Tomatoes a ex:Product ;
+    rdfs:label "Tomatoes" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Tomatoes" .
+ex:Cauliflower a ex:Product ;
+    rdfs:label "Cauliflower" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Cauliflower" .
+ex:Sweetcorn a ex:Product ;
+    rdfs:label "Sweetcorn" ;
+    ex:category ex:Vegetable ;
+    ex:product_type "Sweetcorn" .
+ex:BeefSteak a ex:Product ;
+    rdfs:label "Beef Steak" ;
+    ex:category ex:Meat ;
+    ex:product_type "Beef Steak" .
+ex:LambChops a ex:Product ;
+    rdfs:label "Lamb Chops" ;
+    ex:category ex:Meat ;
+    ex:product_type "Lamb Chops" .
+ex:ChickenThighs a ex:Product ;
+    rdfs:label "Chicken Thighs" ;
+    ex:category ex:Meat ;
+    ex:product_type "Chicken Thighs" .
+ex:Gammon a ex:Product ;
+    rdfs:label "Gammon" ;
+    ex:category ex:Meat ;
+    ex:product_type "Gammon" .
+ex:SeaBass a ex:Product ;
+    rdfs:label "Sea Bass" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Sea Bass" .
+ex:Mackerel a ex:Product ;
+    rdfs:label "Mackerel" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Mackerel" .
+ex:FishPieMix a ex:Product ;
+    rdfs:label "Fish Pie Mix" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Fish Pie Mix" .
+ex:Crabsticks a ex:Product ;
+    rdfs:label "Crabsticks" ;
+    ex:category ex:Seafood ;
+    ex:product_type "Crabsticks" .
+ex:Chickpeas a ex:Product ;
+    rdfs:label "Chickpeas" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Chickpeas" .
+ex:BakedBeans a ex:Product ;
+    rdfs:label "Baked Beans" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Baked Beans" .
+ex:Flour a ex:Product ;
+    rdfs:label "Flour" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Flour" .
+ex:Sugar a ex:Product ;
+    rdfs:label "Sugar" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Sugar" .
+ex:Weetabix a ex:Product ;
+    rdfs:label "Weetabix" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Weetabix" .
+ex:ChocolateCereal a ex:Product ;
+    rdfs:label "Chocolate Cereal" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Chocolate Cereal" .
+ex:Muesli a ex:Product ;
+    rdfs:label "Muesli" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Muesli" .
+ex:PancakeMix a ex:Product ;
+    rdfs:label "Pancake Mix" ;
+    ex:category ex:BreakfastFood ;
+    ex:product_type "Pancake Mix" .
+ex:StillWater a ex:Product ;
+    rdfs:label "Still Water" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Still Water" .
+ex:EnergyDrink a ex:Product ;
+    rdfs:label "Energy Drink" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Energy Drink" .
+ex:HotChocolate a ex:Product ;
+    rdfs:label "Hot Chocolate" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Hot Chocolate" .
+ex:IcedTea a ex:Product ;
+    rdfs:label "Iced Tea" ;
+    ex:category ex:Beverage ;
+    ex:product_type "Iced Tea" .
+ex:OliveOil a ex:Product ;
+    rdfs:label "Olive Oil" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Olive Oil" .
+ex:VegetableOil a ex:Product ;
+    rdfs:label "Vegetable Oil" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Vegetable Oil" .
+ex:Ketchup a ex:Product ;
+    rdfs:label "Ketchup" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Ketchup" .
+ex:Mayonnaise a ex:Product ;
+    rdfs:label "Mayonnaise" ;
+    ex:category ex:PantryStaple ;
+    ex:product_type "Mayonnaise" .
